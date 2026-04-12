@@ -1,0 +1,132 @@
+"use client";
+import { useState } from "react";
+
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async () => {
+    try {
+      setLoading(true);
+
+      const res = await fetch("http://localhost:1145/api/users/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem("user", JSON.stringify(data));
+
+        alert(`Welcome ${data.name} (${data.role})`);
+
+        // ✅ redirect after login
+        if (data.role === "club") {
+          window.location.href = "/dashboard";
+        } 
+        else if (data.role === "company") {
+          window.location.href = "/company";
+        } 
+        else if (data.role === "admin") {
+          window.location.href = "/admin";
+        } 
+        else {
+          window.location.href = "/clubs";
+        }
+      } else {
+        alert(data.message);
+      }
+
+      setLoading(false);
+
+    } catch (err) {
+      console.error(err);
+      alert("Login failed");
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div style={{ fontFamily: "Arial, sans-serif" }}>
+
+      {/* HEADER */}
+      <div style={{
+        background: "linear-gradient(135deg, #4f46e5, #9333ea)",
+        color: "white",
+        padding: "50px 20px",
+        textAlign: "center"
+      }}>
+        <h1 style={{ fontSize: "36px" }}>Login</h1>
+        <p>Access your account</p>
+      </div>
+
+      {/* LOGIN CARD */}
+      <div style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "40px"
+      }}>
+        <div style={{
+          width: "350px",
+          padding: "25px",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.1)",
+          background: "#fff",
+          textAlign: "center"
+        }}>
+
+          <h2 style={{ marginBottom: "20px" }}>Sign In</h2>
+
+          <input
+            placeholder="Email"
+            onChange={e => setEmail(e.target.value)}
+            style={{
+              width: "100%",
+              padding: "10px",
+              marginBottom: "10px",
+              borderRadius: "6px",
+              border: "1px solid #ccc"
+            }}
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            onChange={e => setPassword(e.target.value)}
+            style={{
+              width: "100%",
+              padding: "10px",
+              marginBottom: "15px",
+              borderRadius: "6px",
+              border: "1px solid #ccc"
+            }}
+          />
+
+          <button
+            onClick={handleLogin}
+            disabled={loading}
+            style={{
+              width: "100%",
+              padding: "12px",
+              borderRadius: "8px",
+              border: "none",
+              backgroundColor: "#4f46e5",
+              color: "#fff",
+              fontSize: "16px",
+              cursor: "pointer"
+            }}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+
+        </div>
+      </div>
+    </div>
+  );
+}
