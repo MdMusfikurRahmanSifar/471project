@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { apiUrl } from "@/lib/api";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -10,7 +11,7 @@ export default function LoginPage() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:1145/api/users/login", {
+      const res = await fetch(apiUrl("/api/users/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

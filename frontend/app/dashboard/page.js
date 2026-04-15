@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { apiUrl } from "@/lib/api";
+import DashboardChatbot from "@/components/DashboardChatbot";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -24,7 +26,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch("http://localhost:1145/api/clubs")
+    fetch(apiUrl("/api/clubs"))
       .then((res) => res.json())
       .then((data) => {
         const club = data.find((c) => c.userId?._id === storedUser._id);
@@ -41,8 +43,8 @@ export default function Dashboard() {
       setDashboardLoading(true);
 
       const [eventsRes, sponsorshipsRes] = await Promise.all([
-        fetch(`http://localhost:1145/api/events/club/${activeClubId}`),
-        fetch("http://localhost:1145/api/sponsorships")
+        fetch(apiUrl(`/api/events/club/${activeClubId}`)),
+        fetch(apiUrl("/api/sponsorships"))
       ]);
 
       if (!eventsRes.ok || !sponsorshipsRes.ok) {
@@ -162,7 +164,7 @@ export default function Dashboard() {
     try {
       setActionLoadingId(sponsorshipId);
 
-      const res = await fetch(`http://localhost:1145/api/sponsorships/${sponsorshipId}`, {
+      const res = await fetch(apiUrl(`/api/sponsorships/${sponsorshipId}`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json"
@@ -195,7 +197,7 @@ export default function Dashboard() {
     }
 
     try {
-      await fetch("http://localhost:1145/api/events", {
+      await fetch(apiUrl("/api/events"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -233,7 +235,7 @@ export default function Dashboard() {
     try {
       setDeleteLoadingId(eventId);
 
-      const res = await fetch(`http://localhost:1145/api/events/${eventId}`, {
+      const res = await fetch(apiUrl(`/api/events/${eventId}`), {
         method: "DELETE"
       });
 
@@ -477,6 +479,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <DashboardChatbot role="club" userName={user?.name} />
     </div>
   );
 }

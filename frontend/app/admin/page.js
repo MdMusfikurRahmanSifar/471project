@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { apiUrl } from "@/lib/api";
+import DashboardChatbot from "@/components/DashboardChatbot";
 
 export default function AdminDashboard() {
   const [user, setUser] = useState(null);
@@ -29,8 +31,8 @@ export default function AdminDashboard() {
         setLoading(true);
 
         const [usersRes, eventsRes] = await Promise.all([
-          fetch("http://localhost:1145/api/users"),
-          fetch("http://localhost:1145/api/events")
+          fetch(apiUrl("/api/users")),
+          fetch(apiUrl("/api/events"))
         ]);
 
         if (!usersRes.ok || !eventsRes.ok) {
@@ -78,7 +80,7 @@ export default function AdminDashboard() {
         budget: formData.budget
       };
 
-      const res = await fetch("http://localhost:1145/api/users/admin-create", {
+      const res = await fetch(apiUrl("/api/users/admin-create"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -125,7 +127,7 @@ export default function AdminDashboard() {
     try {
       setDeletingUserId(targetUser._id);
 
-      const res = await fetch(`http://localhost:1145/api/users/${targetUser._id}`, {
+      const res = await fetch(apiUrl(`/api/users/${targetUser._id}`), {
         method: "DELETE"
       });
 
@@ -413,6 +415,8 @@ export default function AdminDashboard() {
           </div>
         </div>
       </div>
+
+      <DashboardChatbot role="admin" userName={user?.name} />
     </div>
   );
 }
@@ -436,7 +440,7 @@ async function parseApiResponse(response) {
 
   try {
     return JSON.parse(text);
-  } catch (error) {
+  } catch {
     throw new Error(
       response.ok
         ? "Server returned an unexpected response"

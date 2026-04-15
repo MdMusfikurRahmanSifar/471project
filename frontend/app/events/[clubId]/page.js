@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import EventCard from "../../../components/EventCard";
+import { apiUrl } from "@/lib/api";
 
 export default function EventsPage() {
   const { clubId } = useParams();
@@ -10,7 +11,7 @@ export default function EventsPage() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch(`http://localhost:1145/api/events/club/${clubId}`)
+    fetch(apiUrl(`/api/events/club/${clubId}`))
       .then(res => res.json())
       .then(data => {
         setEvents(data);

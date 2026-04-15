@@ -20,4 +20,5 @@ app.use("/api/messages", require("./routes/messageRoutes"));
 app.use("/api/clubs", require("./routes/clubRoutes"));
 app.use("/api/companies", require("./routes/companyRoutes"));
 app.use("/api/payments", require("./routes/paymentRoutes"));
+app.use("/api/assistant", require("./routes/assistantRoutes"));
 app.listen(1145, () => console.log("Server running on port 1145"));

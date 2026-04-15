@@ -1,6 +1,7 @@
 "use client";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { apiUrl } from "@/lib/api";
 
 export default function PaymentPage() {
   const { eventId } = useParams();
@@ -31,7 +32,7 @@ export default function PaymentPage() {
     const loadEvent = async () => {
       try {
         setPageLoading(true);
-        const res = await fetch(`http://localhost:1145/api/events/${eventId}`);
+        const res = await fetch(apiUrl(`/api/events/${eventId}`));
 
         if (!res.ok) {
           throw new Error("Failed to load event");
@@ -55,7 +56,7 @@ export default function PaymentPage() {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:1145/api/payments/init", {
+      const res = await fetch(apiUrl("/api/payments/init"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

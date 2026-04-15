@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-
-const API_BASE_URL = "http://localhost:1145/api";
+import { apiUrl } from "@/lib/api";
 
 export default function ChatPage() {
   const [isCompactLayout, setIsCompactLayout] = useState(false);
@@ -30,7 +29,7 @@ export default function ChatPage() {
         setLoadingContacts(true);
       }
 
-      const res = await fetch(`${API_BASE_URL}/messages/contacts/${currentUserId}`);
+      const res = await fetch(apiUrl(`/api/messages/contacts/${currentUserId}`));
 
       if (!res.ok) {
         throw new Error("Failed to load chat contacts");
@@ -75,7 +74,7 @@ export default function ChatPage() {
         otherUserId
       });
 
-      const res = await fetch(`${API_BASE_URL}/messages/conversation?${params.toString()}`);
+      const res = await fetch(apiUrl(`/api/messages/conversation?${params.toString()}`));
 
       if (!res.ok) {
         throw new Error("Failed to load conversation");
@@ -155,7 +154,7 @@ export default function ChatPage() {
     try {
       setSending(true);
 
-      const res = await fetch(`${API_BASE_URL}/messages`, {
+      const res = await fetch(apiUrl("/api/messages"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

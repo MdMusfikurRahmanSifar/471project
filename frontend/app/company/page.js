@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { apiUrl } from "@/lib/api";
+import DashboardChatbot from "@/components/DashboardChatbot";
 
 export default function CompanyDashboard() {
   const [user, setUser] = useState(null);
@@ -24,8 +26,8 @@ export default function CompanyDashboard() {
         setLoading(true);
 
         const [eventsRes, paymentsRes] = await Promise.all([
-          fetch("http://localhost:1145/api/events"),
-          fetch(`http://localhost:1145/api/payments/company/${storedUser._id}`)
+          fetch(apiUrl("/api/events")),
+          fetch(apiUrl(`/api/payments/company/${storedUser._id}`))
         ]);
 
         if (!eventsRes.ok || !paymentsRes.ok) {
@@ -244,6 +246,8 @@ export default function CompanyDashboard() {
           )}
         </div>
       </div>
+
+      <DashboardChatbot role="company" userName={user?.name} />
     </div>
   );
 }

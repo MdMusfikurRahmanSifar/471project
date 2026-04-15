@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import ClubCard from "../../components/ClubCard";
+import { apiUrl } from "@/lib/api";
 
 export default function ClubsPage() {
   const [clubs, setClubs] = useState([]);
@@ -8,7 +9,7 @@ export default function ClubsPage() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:1145/api/clubs")
+    fetch(apiUrl("/api/clubs"))
       .then(res => res.json())
       .then(data => {
         setClubs(data);
