@@ -7,6 +7,8 @@ dotenv.config();
 connectDB();
 
 const app = express();
+const port = process.env.PORT || 1145;
+const host = process.env.HOST || "0.0.0.0";
 
 app.use(cors());
 app.use(express.json());
@@ -21,4 +23,16 @@ app.use("/api/clubs", require("./routes/clubRoutes"));
 app.use("/api/companies", require("./routes/companyRoutes"));
 app.use("/api/payments", require("./routes/paymentRoutes"));
 app.use("/api/assistant", require("./routes/assistantRoutes"));
-app.listen(1145, () => console.log("Server running on port 1145"));
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "NeedSponsor backend is running",
+    status: "ok"
+  });
+});
+
+if (require.main === module) {
+  app.listen(port, host, () => console.log(`Server running on ${host}:${port}`));
+}
+
+module.exports = app;

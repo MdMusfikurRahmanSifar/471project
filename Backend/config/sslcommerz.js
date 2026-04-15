@@ -1,5 +1,7 @@
 const SANDBOX_BASE_URL = "https://sandbox.sslcommerz.com";
 const LIVE_BASE_URL = "https://securepay.sslcommerz.com";
+const DEFAULT_BACKEND_BASE_URL = "https://needsponsorbackend.vercel.app";
+const DEFAULT_FRONTEND_BASE_URL = "https://shahriarneedsponsor.vercel.app";
 
 function getSslcommerzBaseUrl() {
   return String(process.env.SSLCOMMERZ_IS_SANDBOX || "true").toLowerCase() === "true"
@@ -11,8 +13,8 @@ function getGatewayConfig() {
   return {
     storeId: process.env.SSLCOMMERZ_STORE_ID,
     storePassword: process.env.SSLCOMMERZ_STORE_PASSWORD,
-    backendBaseUrl: process.env.BACKEND_BASE_URL || "http://localhost:1145",
-    frontendBaseUrl: process.env.FRONTEND_BASE_URL || "http://localhost:3000",
+    backendBaseUrl: process.env.BACKEND_BASE_URL || DEFAULT_BACKEND_BASE_URL,
+    frontendBaseUrl: process.env.FRONTEND_BASE_URL || DEFAULT_FRONTEND_BASE_URL,
     baseUrl: getSslcommerzBaseUrl()
   };
 }

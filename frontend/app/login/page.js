@@ -42,12 +42,12 @@ export default function LoginPage() {
       } else {
         alert(data.message);
       }
-
-      setLoading(false);
-
     } catch (err) {
       console.error(err);
-      alert("Login failed");
+      alert(
+        "Could not reach the login server. If you are using another device, open the frontend with your computer's LAN IP and make sure the backend is running on port 1145."
+      );
+    } finally {
       setLoading(false);
     }
   };
