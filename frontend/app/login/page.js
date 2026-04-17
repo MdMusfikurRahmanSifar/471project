@@ -53,9 +53,10 @@ export default function LoginPage() {
   };
 
   return (
+    /* Page wrapper for the user login flow. */
     <div style={{ fontFamily: "Arial, sans-serif" }}>
 
-      {/* HEADER */}
+      {/* Header container that introduces the login page to returning users. */}
       <div style={{
         background: "linear-gradient(135deg, #4f46e5, #9333ea)",
         color: "white",
@@ -66,13 +67,14 @@ export default function LoginPage() {
         <p>Access your account</p>
       </div>
 
-      {/* LOGIN CARD */}
+      {/* Centering container that keeps the login card in focus. */}
       <div style={{
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
         padding: "40px"
       }}>
+        {/* Login card container that collects the user's credentials. */}
         <div style={{
           width: "350px",
           padding: "25px",
@@ -109,6 +111,7 @@ export default function LoginPage() {
             }}
           />
 
+          {/* Login button that submits the email and password to the API. */}
           <button
             onClick={handleLogin}
             disabled={loading}

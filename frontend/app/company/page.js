@@ -90,7 +90,9 @@ export default function CompanyDashboard() {
   }, [events, searchTerm, amountFilter]);
 
   return (
+    /* Page wrapper for the company sponsorship dashboard. */
     <div style={pageStyle}>
+      {/* Header section that welcomes the company user and offers quick chat access. */}
       <div style={headerStyle}>
         <h1 style={{ margin: 0 }}>Company Dashboard</h1>
         <p style={headerTextStyle}>
@@ -98,7 +100,9 @@ export default function CompanyDashboard() {
             ? `Welcome ${user.name}. Review events, sponsor promising ideas, and track your payment history.`
             : "Review events, sponsor promising ideas, and track your payment history."}
         </p>
+        {/* Header action row that exposes the company chat shortcut. */}
         <div style={headerActionsStyle}>
+          {/* Button that opens the company chat workspace. */}
           <button
             onClick={() => (window.location.href = "/chat")}
             style={headerGhostButtonStyle}
@@ -108,7 +112,9 @@ export default function CompanyDashboard() {
         </div>
       </div>
 
+      {/* Main content container for sponsorship insights, filters, and payment history. */}
       <div style={contentStyle}>
+        {/* Intro container that explains the dashboard overview section. */}
         <div style={sectionHeaderStyle}>
           <h2 style={sectionTitleStyle}>Sponsorship Overview</h2>
           <p style={sectionTextStyle}>
@@ -116,6 +122,7 @@ export default function CompanyDashboard() {
           </p>
         </div>
 
+        {/* Metric grid that summarizes event opportunities and company spend. */}
         <div style={metricsGridStyle}>
           <MetricCard
             label="Available Events"
@@ -134,7 +141,9 @@ export default function CompanyDashboard() {
           />
         </div>
 
+        {/* Event sponsorship panel with search and amount-based filtering. */}
         <div style={panelStyle}>
+          {/* Panel header that labels sponsorable events and shows the visible count. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Sponsor Events</h3>
             <span style={badgeStyle}>
@@ -142,6 +151,7 @@ export default function CompanyDashboard() {
             </span>
           </div>
 
+          {/* Filter row that narrows the visible event list by text and amount range. */}
           <div style={filtersRowStyle}>
             <input
               type="text"
@@ -174,8 +184,10 @@ export default function CompanyDashboard() {
           )}
 
           {!loading && filteredEvents.length > 0 && (
+            /* Event grid that renders the currently filtered sponsorship opportunities. */
             <div style={eventGridStyle}>
               {filteredEvents.map((event) => (
+                /* Event card container that shows one sponsorship opportunity. */
                 <div key={event._id} style={eventCardStyle}>
                   <div>
                     <h3 style={eventTitleStyle}>{event.title}</h3>
@@ -187,10 +199,12 @@ export default function CompanyDashboard() {
                     </p>
                   </div>
 
+                  {/* Event footer that pairs the target amount with the sponsorship action. */}
                   <div style={eventFooterStyle}>
                     <span style={eventAmountStyle}>
                       {formatCurrency(event.requiredAmount)}
                     </span>
+                    {/* Button that starts payment for the selected event. */}
                     <button
                       onClick={() => (window.location.href = `/payment/${event._id}`)}
                       style={primaryButtonStyle}
@@ -204,7 +218,9 @@ export default function CompanyDashboard() {
           )}
         </div>
 
+        {/* Payment history panel that lists past sponsorship transactions. */}
         <div style={panelStyle}>
+          {/* Panel header that labels transaction history and shows its count. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Payment History</h3>
             <span style={badgeStyle}>
@@ -219,8 +235,10 @@ export default function CompanyDashboard() {
           )}
 
           {!loading && payments.length > 0 && (
+            /* History list that renders each company payment record. */
             <div style={historyListStyle}>
               {payments.map((payment) => (
+                /* Payment history card that shows transaction metadata and status. */
                 <div key={payment._id} style={historyCardStyle}>
                   <div>
                     <h4 style={historyTitleStyle}>
@@ -254,6 +272,7 @@ export default function CompanyDashboard() {
 
 function MetricCard({ label, value, helper }) {
   return (
+    /* Summary card used to display one company dashboard metric. */
     <div style={metricCardStyle}>
       <p style={metricLabelStyle}>{label}</p>
       <h3 style={metricValueStyle}>{value}</h3>

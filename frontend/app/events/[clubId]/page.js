@@ -32,9 +32,10 @@ export default function EventsPage() {
   });
 
   return (
+    /* Page wrapper for browsing events from a selected club. */
     <div style={{ fontFamily: "Arial, sans-serif" }}>
 
-      {/* HEADER */}
+      {/* Header container that introduces the selected club's event list. */}
       <div style={{
         background: "linear-gradient(135deg, #9333ea, #4f46e5)",
         color: "white",
@@ -45,9 +46,10 @@ export default function EventsPage() {
         <p>Browse and sponsor exciting events</p>
       </div>
 
-      {/* CONTENT */}
+      {/* Main content container for event search, states, and results. */}
       <div style={{ padding: "30px" }}>
 
+        {/* Search container that filters events by title. */}
         <div style={{ marginBottom: "24px", display: "flex", justifyContent: "center" }}>
           <input
             type="text"
@@ -66,12 +68,12 @@ export default function EventsPage() {
           />
         </div>
 
-        {/* LOADING */}
+        {/* Loading message shown while event data is being fetched. */}
         {loading && (
           <p style={{ textAlign: "center" }}>Loading events...</p>
         )}
 
-        {/* EMPTY STATE */}
+        {/* Empty state shown when the selected club has no events yet. */}
         {!loading && events.length === 0 && (
           <p style={{ textAlign: "center" }}>No events available</p>
         )}
@@ -80,7 +82,7 @@ export default function EventsPage() {
           <p style={{ textAlign: "center" }}>No events match your search</p>
         )}
 
-        {/* EVENT GRID */}
+        {/* Event grid container that renders the filtered event cards. */}
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",

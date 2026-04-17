@@ -83,7 +83,9 @@ export default function PaymentPage() {
   };
 
   return (
+    /* Page wrapper for the sponsorship payment screen. */
     <div style={{ fontFamily: "Arial, sans-serif" }}>
+      {/* Header container that introduces the sponsorship payment flow. */}
       <div
         style={{
           background: "linear-gradient(135deg, #4f46e5, #9333ea)",
@@ -96,6 +98,7 @@ export default function PaymentPage() {
         <p>Complete your sponsorship securely</p>
       </div>
 
+      {/* Centering container that keeps the payment form card prominent on the page. */}
       <div
         style={{
           display: "flex",
@@ -104,6 +107,7 @@ export default function PaymentPage() {
           padding: "40px"
         }}
       >
+        {/* Payment card container that collects the sponsorship amount and action. */}
         <div
           style={{
             width: "350px",
@@ -144,8 +148,10 @@ export default function PaymentPage() {
                 }}
               />
 
+              {/* Preset amount row that lets the sponsor choose a quick contribution value. */}
               <div style={presetRowStyle}>
                 {presetAmounts.map((value) => (
+                  /* Preset button that fills the amount input with a suggested sponsorship value. */
                   <button
                     key={value}
                     type="button"
@@ -157,6 +163,7 @@ export default function PaymentPage() {
                 ))}
               </div>
 
+              {/* Payment button that initializes checkout with SSLCommerz. */}
               <button
                 onClick={handlePayment}
                 disabled={loading || !amount || !user}

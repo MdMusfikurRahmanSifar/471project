@@ -30,9 +30,10 @@ export default function ClubsPage() {
   });
 
   return (
+    /* Page wrapper for browsing clubs on the platform. */
     <div style={{ fontFamily: "Arial, sans-serif" }}>
 
-      {/* HEADER */}
+      {/* Header container that introduces the club discovery page. */}
       <div style={{
         background: "linear-gradient(135deg, #4f46e5, #9333ea)",
         color: "white",
@@ -43,9 +44,10 @@ export default function ClubsPage() {
         <p>Find clubs and discover their events</p>
       </div>
 
-      {/* CONTENT */}
+      {/* Main content container for search, states, and club results. */}
       <div style={{ padding: "30px" }}>
 
+        {/* Search container that filters clubs by their displayed name. */}
         <div style={{ marginBottom: "24px", display: "flex", justifyContent: "center" }}>
           <input
             type="text"
@@ -64,12 +66,12 @@ export default function ClubsPage() {
           />
         </div>
 
-        {/* LOADING */}
+        {/* Loading message shown while the club list is being fetched. */}
         {loading && (
           <p style={{ textAlign: "center" }}>Loading clubs...</p>
         )}
 
-        {/* EMPTY STATE */}
+        {/* Empty state shown when there are no clubs returned from the API. */}
         {!loading && clubs.length === 0 && (
           <p style={{ textAlign: "center" }}>No clubs found</p>
         )}
@@ -78,7 +80,7 @@ export default function ClubsPage() {
           <p style={{ textAlign: "center" }}>No clubs match your search</p>
         )}
 
-        {/* CLUB GRID */}
+        {/* Club grid container that renders the filtered club cards. */}
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",

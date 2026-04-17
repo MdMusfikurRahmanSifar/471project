@@ -255,10 +255,13 @@ export default function Dashboard() {
   };
 
   return (
+    /* Page wrapper for the club sponsorship management dashboard. */
     <div style={pageStyle}>
+      {/* Header section that welcomes the club user and exposes chat access. */}
       <div style={headerStyle}>
         <h1>Club Dashboard</h1>
         <p>Welcome {user?.name}</p>
+        {/* Button that opens the club chat workspace. */}
         <button
           onClick={() => (window.location.href = "/chat")}
           style={headerChatButtonStyle}
@@ -267,7 +270,9 @@ export default function Dashboard() {
         </button>
       </div>
 
+      {/* Main content container for funding insights, event controls, and requests. */}
       <div style={contentStyle}>
+        {/* Intro container that explains the sponsorship overview section. */}
         <div style={sectionHeaderStyle}>
           <h2 style={sectionTitleStyle}>Sponsorship Overview</h2>
           <p style={sectionTextStyle}>
@@ -275,6 +280,7 @@ export default function Dashboard() {
           </p>
         </div>
 
+        {/* Metric grid that summarizes active funding performance for the club. */}
         <div style={metricsGridStyle}>
           <MetricCard
             label="Active Events"
@@ -298,7 +304,9 @@ export default function Dashboard() {
           />
         </div>
 
+        {/* Overview panel that visualizes progress across the club's active events. */}
         <div style={overviewPanelStyle}>
+          {/* Panel header that labels event progress and shows the combined goal. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Active Event Progress</h3>
             <span style={badgeStyle}>
@@ -317,8 +325,10 @@ export default function Dashboard() {
           )}
 
           {!dashboardLoading && activeEventCards.length > 0 && (
+            /* Event progress list that renders each active event summary row. */
             <div style={eventListStyle}>
               {activeEventCards.map((event) => (
+                /* Event progress card that shows current funding status for one event. */
                 <div key={event._id} style={eventRowStyle}>
                   <div style={eventRowTopStyle}>
                     <div>
@@ -355,7 +365,9 @@ export default function Dashboard() {
           )}
         </div>
 
+        {/* Management panel that lists events created by the club. */}
         <div style={requestsPanelStyle}>
+          {/* Panel header that labels the created-events management section. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Manage Created Events</h3>
             <span style={badgeStyle}>{events.length} total event(s)</span>
@@ -370,8 +382,10 @@ export default function Dashboard() {
           )}
 
           {!dashboardLoading && events.length > 0 && (
+            /* Event management list that renders each club event with actions. */
             <div style={requestListStyle}>
               {events.map((event) => (
+                /* Event management card that shows one event and its delete action. */
                 <div key={event._id} style={requestCardStyle}>
                   <div style={requestInfoStyle}>
                     <h4 style={{ margin: "0 0 6px 0" }}>
@@ -386,6 +400,7 @@ export default function Dashboard() {
                   </div>
 
                   <div style={requestActionsStyle}>
+                    {/* Button that deletes the selected club event. */}
                     <button
                       onClick={() => handleDeleteEvent(event._id)}
                       disabled={deleteLoadingId === event._id}
@@ -400,7 +415,9 @@ export default function Dashboard() {
           )}
         </div>
 
+        {/* Sponsorship request panel that lets the club review pending offers. */}
         <div style={requestsPanelStyle}>
+          {/* Panel header that labels pending requests and shows the review count. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Pending Sponsorship Requests</h3>
             <span style={badgeStyle}>{pendingRequests.length} awaiting review</span>
@@ -411,8 +428,10 @@ export default function Dashboard() {
           )}
 
           {!dashboardLoading && pendingRequests.length > 0 && (
+            /* Request list that renders pending sponsorship offers for the club. */
             <div style={requestListStyle}>
               {pendingRequests.map((request) => (
+                /* Sponsorship request card that shows offer details and decision actions. */
                 <div key={request._id} style={requestCardStyle}>
                   <div style={requestInfoStyle}>
                     <h4 style={{ margin: "0 0 6px 0" }}>
@@ -427,6 +446,7 @@ export default function Dashboard() {
                   </div>
 
                   <div style={requestActionsStyle}>
+                    {/* Button that approves the selected sponsorship request. */}
                     <button
                       onClick={() => handleSponsorshipDecision(request._id, "approved")}
                       disabled={actionLoadingId === request._id}
@@ -434,6 +454,7 @@ export default function Dashboard() {
                     >
                       {actionLoadingId === request._id ? "Saving..." : "Accept"}
                     </button>
+                    {/* Button that rejects the selected sponsorship request. */}
                     <button
                       onClick={() => handleSponsorshipDecision(request._id, "rejected")}
                       disabled={actionLoadingId === request._id}
@@ -448,7 +469,9 @@ export default function Dashboard() {
           )}
         </div>
 
+        {/* Form wrapper that centers the new event creation card. */}
         <div style={formWrapperStyle}>
+          {/* Form card container that collects details for a new club event. */}
           <div style={formCardStyle}>
             <h2 style={{ marginTop: 0 }}>Create Event</h2>
 
@@ -473,6 +496,7 @@ export default function Dashboard() {
               style={inputStyle}
             />
 
+            {/* Button that submits the new event to the backend. */}
             <button onClick={handleCreateEvent} style={buttonStyle}>
               Create Event
             </button>
@@ -487,6 +511,7 @@ export default function Dashboard() {
 
 function MetricCard({ label, value, helper }) {
   return (
+    /* Summary card used to display one club dashboard metric. */
     <div style={metricCardStyle}>
       <p style={metricLabelStyle}>{label}</p>
       <h3 style={metricValueStyle}>{value}</h3>

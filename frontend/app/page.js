@@ -23,11 +23,16 @@ const stats = [
 
 export default function Home() {
   return (
+    /* Main landing page wrapper for the public home experience. */
     <div style={pageStyle}>
+      {/* Hero section that introduces the platform and highlights key entry points. */}
       <section style={heroSectionStyle}>
+        {/* Decorative glow that adds depth behind the hero content. */}
         <div style={heroGlowOneStyle} />
+        {/* Secondary decorative glow that balances the hero background. */}
         <div style={heroGlowTwoStyle} />
 
+        {/* Hero content container for messaging, CTA links, and summary stats. */}
         <div style={heroContentStyle}>
           <div style={eyebrowStyle}>NeedSponsor Platform</div>
 
@@ -41,17 +46,22 @@ export default function Home() {
             experience starts strong from the home page.
           </p>
 
+          {/* CTA row that helps users explore clubs or move to login. */}
           <div style={ctaRowStyle}>
+            {/* Primary navigation link that opens the club discovery page. */}
             <Link href="/clubs" style={primaryLinkStyle}>
               Explore Clubs
             </Link>
+            {/* Secondary navigation link that takes returning users to login. */}
             <Link href="/login" style={secondaryLinkStyle}>
               Login
             </Link>
           </div>
 
+          {/* Stats grid that highlights platform value in a quick visual summary. */}
           <div style={statsGridStyle}>
             {stats.map((item) => (
+              /* Individual stat card that displays one platform metric. */
               <div key={item.label} style={statCardStyle} className="floating-card">
                 <strong style={statValueStyle}>{item.value}</strong>
                 <span style={statLabelStyle}>{item.label}</span>
@@ -60,7 +70,9 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Supporting hero panel that visualizes sponsor momentum and platform flow. */}
         <div style={heroPanelStyle} className="hero-panel">
+          {/* Funding pulse card that suggests active sponsor interest. */}
           <div style={signalCardStyle} className="signal-card">
             <span style={signalLabelStyle}>Funding Pulse</span>
             <h3 style={signalTitleStyle}>Sponsor attention feels alive here</h3>
@@ -71,6 +83,7 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Spotlight card that summarizes how clubs and companies interact. */}
           <div style={spotlightCardStyle} className="spotlight-card">
             <p style={spotlightEyebrowStyle}>Featured Flow</p>
             <h3 style={spotlightTitleStyle}>Clubs pitch. Companies respond. Events move faster.</h3>
@@ -81,7 +94,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Feature section that explains the landing page improvements and benefits. */}
       <section style={featuresSectionStyle}>
+        {/* Section intro container for the feature area heading and description. */}
         <div style={sectionIntroStyle}>
           <p style={sectionKickerStyle}>Why It Feels Better</p>
           <h2 style={sectionTitleStyle}>More depth, clearer hierarchy, smoother motion</h2>
@@ -92,8 +107,10 @@ export default function Home() {
           </p>
         </div>
 
+        {/* Feature grid that breaks product strengths into scannable cards. */}
         <div style={featureGridStyle}>
           {features.map((feature, index) => (
+            /* Individual feature card that explains one platform benefit. */
             <article
               key={feature.title}
               style={{
@@ -110,6 +127,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Footer container that shows the project attribution. */}
       <footer style={footerStyle}>
         <p style={{ margin: 0 }}>Copyright 2026 NeedSponsor | 471 Project</p>
       </footer>

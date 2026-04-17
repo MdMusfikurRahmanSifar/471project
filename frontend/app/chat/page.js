@@ -184,7 +184,9 @@ export default function ChatPage() {
   };
 
   return (
+    /* Page wrapper for the real-time chat workspace. */
     <div style={pageStyle}>
+      {/* Hero section that introduces the chat hub and dashboard shortcuts. */}
       <div style={heroStyle}>
         <div>
           <h1 style={heroTitleStyle}>Chat Hub</h1>
@@ -193,13 +195,16 @@ export default function ChatPage() {
           </p>
         </div>
 
+        {/* Action row that sends users back to their role-specific dashboard. */}
         <div style={heroActionsStyle}>
           {user?.role === "club" && (
+            /* Button that returns club users to the club dashboard. */
             <button onClick={() => (window.location.href = "/dashboard")} style={secondaryButtonStyle}>
               Back to Club Dashboard
             </button>
           )}
           {user?.role === "company" && (
+            /* Button that returns company users to the company dashboard. */
             <button onClick={() => (window.location.href = "/company")} style={secondaryButtonStyle}>
               Back to Company Dashboard
             </button>
@@ -207,18 +212,21 @@ export default function ChatPage() {
         </div>
       </div>
 
+      {/* Two-column chat shell that holds contacts and the active conversation. */}
       <div
         style={{
           ...chatShellStyle,
           gridTemplateColumns: isCompactLayout ? "1fr" : chatShellStyle.gridTemplateColumns
         }}
       >
+        {/* Sidebar container that lists available chat contacts. */}
         <aside
           style={{
             ...sidebarStyle,
             ...(isCompactLayout ? compactSidebarStyle : {})
           }}
         >
+          {/* Sidebar header that labels the chat list and shows contact availability. */}
           <div style={sidebarHeaderStyle}>
             <h2 style={{ margin: 0 }}>Chats</h2>
             <p style={sidebarSubtextStyle}>
@@ -226,12 +234,14 @@ export default function ChatPage() {
             </p>
           </div>
 
+          {/* Contact list container that lets the user open a chat thread. */}
           <div style={contactListStyle}>
             {!loadingContacts && contacts.length === 0 && (
               <p style={emptyStateStyle}>No chat contacts available yet.</p>
             )}
 
             {contacts.map((contact) => (
+              /* Contact button that selects a conversation with the chosen user. */
               <button
                 key={contact.userId}
                 onClick={() => setSelectedContact(contact)}
@@ -250,12 +260,14 @@ export default function ChatPage() {
           </div>
         </aside>
 
+        {/* Conversation panel that renders the active chat thread and composer. */}
         <section
           style={{
             ...conversationPanelStyle,
             ...(isCompactLayout ? compactConversationPanelStyle : {})
           }}
         >
+          {/* Header container that describes the currently selected conversation. */}
           <div style={conversationHeaderStyle}>
             <div>
               <h2 style={{ margin: "0 0 6px 0" }}>{headerText}</h2>
@@ -267,6 +279,7 @@ export default function ChatPage() {
             </div>
           </div>
 
+          {/* Scrollable message area that displays chat history and empty states. */}
           <div style={messageAreaStyle}>
             {!selectedContact && (
               <p style={emptyStateStyle}>Pick a contact to open the conversation.</p>
@@ -284,6 +297,7 @@ export default function ChatPage() {
               const isOwnMessage = String(item.senderId?._id || item.senderId) === user?._id;
 
               return (
+                /* Message bubble container that styles each individual chat message. */
                 <div
                   key={item._id}
                   style={{
@@ -306,6 +320,7 @@ export default function ChatPage() {
             <div ref={messagesEndRef} />
           </div>
 
+          {/* Composer container where the user writes and sends a new message. */}
           <div style={composerStyle}>
             <textarea
               placeholder={
@@ -318,6 +333,7 @@ export default function ChatPage() {
               style={composerInputStyle}
             />
 
+            {/* Button that sends the current draft to the selected contact. */}
             <button
               onClick={handleSendMessage}
               disabled={!selectedContact || sending || !draft.trim()}

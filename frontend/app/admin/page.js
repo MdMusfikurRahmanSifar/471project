@@ -188,7 +188,9 @@ export default function AdminDashboard() {
       (!formData.profileName.trim() || !formData.industry.trim() || !formData.budget.toString().trim()));
 
   return (
+    /* Page wrapper for the admin monitoring and account management workspace. */
     <div style={pageStyle}>
+      {/* Header section that welcomes the admin and frames the dashboard purpose. */}
       <div style={headerStyle}>
         <h1 style={{ margin: 0, fontSize: "38px" }}>Admin Dashboard</h1>
         <p style={headerTextStyle}>
@@ -198,7 +200,9 @@ export default function AdminDashboard() {
         </p>
       </div>
 
+      {/* Main content container for overview metrics, forms, and management panels. */}
       <div style={contentStyle}>
+        {/* Intro container that explains what the overview metrics represent. */}
         <div style={sectionHeaderStyle}>
           <h2 style={sectionTitleStyle}>Platform Overview</h2>
           <p style={sectionTextStyle}>
@@ -206,6 +210,7 @@ export default function AdminDashboard() {
           </p>
         </div>
 
+        {/* Metric grid that summarizes the current platform totals. */}
         <div style={metricsGridStyle}>
           <MetricCard
             label="Total Users"
@@ -229,12 +234,15 @@ export default function AdminDashboard() {
           />
         </div>
 
+        {/* Panel for creating new admin-managed accounts. */}
         <div style={panelStyle}>
+          {/* Panel header that labels the create-user form and status badge. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Create User</h3>
             <span style={badgeStyle}>Admin managed</span>
           </div>
 
+          {/* Form grid that collects account details based on the selected role. */}
           <div style={formGridStyle}>
             <input
               placeholder="Full Name"
@@ -313,12 +321,15 @@ export default function AdminDashboard() {
             also require their profile details so admin-created records match the existing data shape.
           </p>
 
+          {/* Button that submits the account creation form for a new user. */}
           <button onClick={handleCreateUser} disabled={isCreateDisabled} style={actionButtonStyle}>
             {creatingUser ? "Creating User..." : "Create User"}
           </button>
         </div>
 
+        {/* Panel that lists platform accounts for review and deletion. */}
         <div style={panelStyle}>
+          {/* Panel header that labels the user directory and shows its count. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>User Directory</h3>
             <span style={badgeStyle}>
@@ -333,14 +344,17 @@ export default function AdminDashboard() {
           )}
 
           {!loading && users.length > 0 && (
+            /* List container that renders each registered user row. */
             <div style={listStyle}>
               {users.map((item) => (
+                /* User row container that shows identity, status, and actions. */
                 <div key={item._id} style={rowCardStyle}>
                   <div>
                     <h4 style={rowTitleStyle}>{item.name || "Unnamed User"}</h4>
                     <p style={metaTextStyle}>{item.email || "No email available"}</p>
                   </div>
 
+                  {/* Action container that groups the role summary with account controls. */}
                   <div style={rowActionsWrapStyle}>
                     <div style={rowMetaStackStyle}>
                       <span style={roleBadgeStyle(item.role)}>{(item.role || "user").toUpperCase()}</span>
@@ -350,6 +364,7 @@ export default function AdminDashboard() {
                     </div>
 
                     {["club", "company"].includes(item.role) && (
+                      /* Button that deletes the selected club or company account. */
                       <button
                         onClick={() => handleDeleteAccount(item)}
                         disabled={deletingUserId === item._id}
@@ -365,7 +380,9 @@ export default function AdminDashboard() {
           )}
         </div>
 
+        {/* Panel that shows published event records to the admin. */}
         <div style={panelStyle}>
+          {/* Panel header that labels the event directory and shows its count. */}
           <div style={panelHeaderStyle}>
             <h3 style={{ margin: 0 }}>Event Directory</h3>
             <span style={badgeStyle}>
@@ -380,8 +397,10 @@ export default function AdminDashboard() {
           )}
 
           {!loading && events.length > 0 && (
+            /* List container that renders each event row for admin review. */
             <div style={listStyle}>
               {events.map((event) => (
+                /* Event row container that shows title, description, and target status. */
                 <div key={event._id} style={rowCardStyle}>
                   <div>
                     <h4 style={rowTitleStyle}>{event.title || "Untitled Event"}</h4>
@@ -404,6 +423,7 @@ export default function AdminDashboard() {
           )}
         </div>
 
+        {/* Summary strip that surfaces a couple of quick admin totals. */}
         <div style={summaryStripStyle}>
           <div style={summaryCardStyle}>
             <p style={summaryLabelStyle}>Admin Accounts</p>
@@ -423,6 +443,7 @@ export default function AdminDashboard() {
 
 function MetricCard({ label, value, helper }) {
   return (
+    /* Summary card used to display one admin overview metric. */
     <div style={metricCardStyle}>
       <p style={metricLabelStyle}>{label}</p>
       <h3 style={metricValueStyle}>{value}</h3>

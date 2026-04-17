@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 export default function PaymentStatusPage() {
   return (
+    /* Suspense wrapper that waits for payment query parameters before rendering status content. */
     <Suspense fallback={<div style={fallbackStyle}>Loading payment status...</div>}>
       <PaymentStatusContent />
     </Suspense>
@@ -19,13 +20,17 @@ function PaymentStatusContent() {
   const config = getStatusConfig(status);
 
   return (
+    /* Page wrapper that presents the payment result and next-step navigation. */
     <div style={pageStyle}>
+      {/* Header container that summarizes the current payment outcome. */}
       <div style={headerStyle}>
         <h1 style={{ fontSize: "36px", marginBottom: "10px" }}>Payment Status</h1>
         <p>{config.subtitle}</p>
       </div>
 
+      {/* Content container that centers the payment status card on the page. */}
       <div style={contentStyle}>
+        {/* Status card container that shows the transaction result and recovery actions. */}
         <div style={cardStyle}>
           <h2 style={{ color: config.color, marginTop: 0 }}>{config.title}</h2>
           <p style={{ color: "#4b5563" }}>{config.message}</p>
@@ -36,13 +41,16 @@ function PaymentStatusContent() {
             </p>
           )}
 
+          {/* Action row that lets the company continue from the payment result page. */}
           <div style={actionsStyle}>
+            {/* Button that returns the user to the company dashboard after payment. */}
             <button
               onClick={() => (window.location.href = "/company")}
               style={primaryButtonStyle}
             >
               Back to Company Dashboard
             </button>
+            {/* Button that redirects the user back to the public clubs page. */}
             <button
               onClick={() => (window.location.href = "/clubs")}
               style={secondaryButtonStyle}
