@@ -6,6 +6,7 @@ const Company = require("../models/Company");
 const Event = require("../models/Event");
 const Sponsorship = require("../models/Sponsorship");
 const Payment = require("../models/Payment");
+const { sendWelcomeEmail } = require("../utils/mailService");
 
 const ALLOWED_ROLES = ["admin", "club", "company"];
 
@@ -84,7 +85,23 @@ router.post("/admin-create", async (req, res) => {
       });
     }
 
-    res.status(201).json({ user, linkedProfile });
+    // Send welcome email
+    console.log('📧 Attempting to send welcome email to:', email);
+    const emailResult = await sendWelcomeEmail(email, name, role, password);
+    
+    if (!emailResult.success) {
+      console.error('⚠️ User created but email failed to send:', emailResult.error);
+    } else {
+      console.log('✅ Email sent successfully! Email ID:', emailResult.emailId);
+    }
+
+    res.status(201).json({ 
+      user, 
+      linkedProfile,
+      emailSent: emailResult.success,
+      emailId: emailResult.emailId || null,
+      emailError: emailResult.error || null
+    });
   } catch (err) {
     res.status(400).json({ message: err.message });
   }
