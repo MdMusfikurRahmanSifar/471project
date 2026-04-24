@@ -106,7 +106,13 @@ export default function AdminDashboard() {
         industry: "",
         budget: ""
       });
-      alert("User created successfully");
+      
+      // Show detailed success message with email status
+      const emailStatus = data.emailSent 
+        ? `✅ Welcome email sent successfully! (Email ID: ${data.emailId})`
+        : `⚠️ User created but email failed to send. ${data.emailError || 'Unknown error'}`;
+      
+      alert(`User created successfully!\n\n${emailStatus}`);
     } catch (error) {
       console.error(error);
       alert(error.message || "Could not create user");
